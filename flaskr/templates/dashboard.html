@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+</head>
+<body>
+    <h1>User Dashboard</h1>
+    <p>Welcome, <strong>{{ user.username }}</strong>!</p>
+    <nav>
+        <a href="{{ url_for('users.profile') }}">View Profile</a> |
+        <a href="{{ url_for('users.edit_profile') }}">Edit Profile</a> |
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </nav>
+</body>
+</html>

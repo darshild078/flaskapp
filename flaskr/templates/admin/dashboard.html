@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <strong>{{ request.current_user.username }}</strong> (admin)</p>
+    <nav>
+        <a href="{{ url_for('users.profile') }}">View My Profile</a> |
+        <a href="{{ url_for('users.edit_profile') }}">Edit My Profile</a> |
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </nav>
+    <hr>
+    <h2>All Users</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+        {% for user in users.items %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role }}</td>
+            <td>
+                <a href="{{ url_for('admin.view_user', user_id=user.id) }}">View</a> |
+                <a href="{{ url_for('admin.edit_user', user_id=user.id) }}">Edit</a> |
+                <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" style="display:inline">
+                    <button type="submit" onclick="return confirm('Delete this user?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% if users.has_prev %}
+        <a href="{{ url_for('admin.dashboard', page=users.prev_num) }}">Previous</a>
+    {% endif %}
+    {% if users.has_next %}
+        <a href="{{ url_for('admin.dashboard', page=users.next_num) }}">Next</a>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+</head>
+<body>
+    <h1>My Profile</h1>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Role:</strong> {{ user.role }}</p>
+    <hr>
+    <a href="{{ url_for('users.edit_profile') }}">Edit Profile</a> |
+    <a href="{{ url_for('main.dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+</body>
+</html>

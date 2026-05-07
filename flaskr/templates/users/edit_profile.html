@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profile</title>
+</head>
+<body>
+    <h1>Edit Profile</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for msg in messages %}
+            <p style="color:red">{{ msg }}</p>
+        {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <p>
+            <label>Username:</label><br>
+            <input type="text" name="username" value="{{ user.username }}" required>
+        </p>
+        <p>
+            <label>Email:</label><br>
+            <input type="email" name="email" value="{{ user.email }}" required>
+        </p>
+        <hr>
+        <p><strong>Change Password</strong> (leave blank to keep current)</p>
+        <p>
+            <label>Current Password:</label><br>
+            <input type="password" name="current_password">
+        </p>
+        <p>
+            <label>New Password:</label><br>
+            <input type="password" name="new_password">
+        </p>
+        <p>
+            <label>Confirm New Password:</label><br>
+            <input type="password" name="confirm_password">
+        </p>
+        <button type="submit">Save Changes</button>
+    </form>
+    <br>
+    <a href="{{ url_for('users.profile') }}">Back to Profile</a>
+</body>
+</html>
